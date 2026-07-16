@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plateforme Aérospatiale – Formation Autodidacte</title>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3.2.47/dist/vue.global.prod.js"></script>
+  <style>
+    :root {
+      --cameroon-green: #007a33;
+      --cameroon-red: #ce1126;
+      --cameroon-yellow: #fcd116;
+      --dark-bg: #0a0f1a;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--dark-bg);
+      color: #e0e0e0;
+    }
+    .stars {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 0; overflow: hidden; pointer-events: none;
+    }
+    .star {
+      position: absolute; background: white; border-radius: 50%;
+      animation: twinkle 3s infinite alternate;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.3; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.2); }
+    }
+    #app {
+      position: relative; z-index: 1;
+      max-width: 1200px; margin: 0 auto; padding: 1rem;
+    }
+    .header {
+      background: linear-gradient(90deg, var(--cameroon-green) 33%, var(--cameroon-red) 33%, var(--cameroon-red) 66%, var(--cameroon-yellow) 66%);
+      padding: 1rem 2rem; border-radius: 0 0 20px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5); flex-wrap: wrap;
+    }
+    .header h1 { font-size: 1.6rem; color: white; text-shadow: 2px 2px 4px black; }
+    .nav { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .nav button {
+      background: rgba(255,255,255,0.2); border: none; color: white;
+      padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer;
+      font-weight: bold; backdrop-filter: blur(5px); transition: all 0.3s;
+    }
+    .nav button:hover, .nav button.active { background: rgba(255,255,255,0.5); color: #000; }
+    .section {
+      display: none;
+      background: rgba(20,30,45,0.9); backdrop-filter: blur(10px);
+      border-radius: 15px; padding: 2rem; margin-top: 1.5rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.7); border: 1px solid rgba(255,255,255,0.1);
+    }
+    .section.active { display: block; }
+    h2 { color: var(--cameroon-yellow); border-bottom: 2px solid var(--cameroon-red); padding-bottom: 0.3rem; margin-bottom: 1rem; }
+    .card {
+      background: rgba(255,255,255,0.05); padding: 1.2rem; border-radius: 12px;
+      margin: 1rem 0; border-left: 4px solid var(--cameroon-yellow);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    button.cta {
+      background: var(--cameroon-red); color: white; border: none;
+      padding: 0.6rem 1.4rem; border-radius: 8px; font-weight: bold;
+      cursor: pointer; margin: 0.3rem;
+    }
+    button.cta:hover { background: #a00d1e; }
+    input, textarea, select {
+      background: rgba(255,255,255,0.1); border: 1px solid #555;
+      color: white; padding: 0.5rem; border-radius: 6px; width: 100%; margin: 0.3rem 0;
+    }
+    .progress-bar { width: 100%; background: #333; border-radius: 10px; height: 20px; margin: 0.5rem 0; }
+    .progress-fill { height: 100%; background: var(--cameroon-yellow); border-radius: 10px; text-align: center; font-size: 0.8rem; color: black; line-height: 20px; }
+    .star-rating { unicode-bidi: bidi-override; direction: rtl; font-size: 1.5rem; }
+    .star-rating span { color: #ccc; cursor: pointer; }
+    .star-rating span.active { color: gold; }
+    .drop-zone {
+      border: 2px dashed var(--cameroon-yellow); border-radius: 8px; padding: 1rem;
+      text-align: center; margin: 0.5rem 0; cursor: pointer;
+    }
+    .social-links a { color: var(--cameroon-yellow); margin-right: 1rem; font-size: 1.2rem; text-decoration: none; }
+    .badge { background: var(--cameroon-green); padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.8rem; margin-left: 0.5rem; }
+    .mission-completed { text-decoration: line-through; opacity: 0.7; }
+  </style>
+</head>
+<body>
+<div class="stars" id="starsContainer"></div>
+
+<div id="app">
+  <div class="header">
+    <h1>🇨🇲 Ingénieur Aérospatial & Génie Mécanique</h1>
+    <div class="nav">
+      <button :class="{active: currentTab==='metier'}" @click="currentTab='metier'">Métier</button>
+      <button :class="{active: currentTab==='programme'}" @click="currentTab='programme'">Programme</button>
+      <button :class="{active: currentTab==='exercices'}" @click="currentTab='exercices'">Exercices</button>
+      <button :class="{active: currentTab==='discipline'}" @click="currentTab='discipline'">Discipline</button>
+      <button :class="{active: currentTab==='portfolio'}" @click="currentTab='portfolio'">Portfolio & CV</button>
+      <button :class="{active: currentTab==='connect'}" @click="currentTab='connect'">Connexions</button>
+    </div>
+  </div>
+
+  <!-- Métier -->
+  <div class="section" :class="{active: currentTab==='metier'}">
+    <h2>Le métier d’ingénieur en génie mécanique et conception aérospatiale</h2>
+    <div class="card"><h3>🎯 Missions</h3><p>Concevoir et optimiser systèmes mécaniques/aérospatiaux avec CAO (AutoCAD, Fusion 360) et simulation (Ansys).</p></div>
+    <div class="grid">
+      <div class="card"><h4>📋 Exigences</h4><ul><li>Bac+5 génie mécanique/aérospatial</li><li>Maîtrise CAO/FAO</li><li>Normes aéronautiques</li><li>Anglais technique</li></ul></div>
+      <div class="card"><h4>🧠 Compétences</h4><ul><li>RDM, mécanique fluides</li><li>Modélisation surfacique</li><li>Simulation éléments finis</li><li>Gestion de projet</li></ul></div>
+      <div class="card"><h4>🛠️ Tâches quotidiennes</h4><ul><li>Modélisation 3D, plans 2D</li><li>Calculs structure</li><li>Prototypage virtuel</li><li>Rapports techniques</li></ul></div>
+    </div>
+  </div>
+
+  <!-- Programme -->
+  <div class="section" :class="{active: currentTab==='programme'}">
+    <h2>📅 Programme de formation (4h/jour jusqu’au 7 décembre 2026)</h2>
+    <div class="progress-bar"><div class="progress-fill" :style="{width: overallProgress+'%'}">{{ Math.round(overallProgress) }}%</div></div>
+    <div>
+      <label>Semaine : 
+        <select v-model="currentWeek" @change="updateWeek">
+          <option v-for="w in weeks" :value="w.num">Semaine {{ w.num }} ({{ w.start }}) – {{ w.focus }}</option>
+        </select>
+      </label>
+    </div>
+    <div v-if="weekDays.length">
+      <div v-for="day in weekDays" :key="day.key" class="card">
+        <h3 :class="{'mission-completed': day.progress.completed}">
+          {{ day.date }} – {{ day.title }} 
+          <span v-if="day.progress.completed" class="badge">✅ Terminé</span>
+        </h3>
+        <h4>📘 Mini‑cours</h4>
+        <p style="white-space:pre-wrap;">{{ day.mini }}</p>
+        <h4>📋 Instructions détaillées</h4>
+        <pre style="white-space:pre-wrap; background:#0a0f1a; padding:0.5rem;">{{ day.instr }}</pre>
+        <h4>🎥 Vidéo ({{ day.channel }})</h4>
+        <a :href="'https://www.youtube.com/results?search_query=' + encodeURIComponent(day.title + ' ' + day.channel)" target="_blank" class="cta">🔍 Rechercher la vidéo</a>
+        <button class="cta" @click="markVideoWatched(day.key)" :disabled="day.progress.videoWatched">
+          ✔️ Marquer comme visionnée
+        </button>
+        <div class="drop-zone" @dragover.prevent @dragenter.prevent @drop.prevent="handleDrop($event, day.key)" @click="triggerFileInput(day.key)">
+          <p v-if="!day.progress.fileName">📁 Déposez votre réalisation ici ou cliquez</p>
+          <p v-else>📎 {{ day.progress.fileName }}</p>
+          <input type="file" :id="'fileInput-'+day.key" @change="handleFileSelect($event, day.key)" accept=".jpg,.png,.pdf,.dwg,.f3d,.stp,.zip" style="display:none;">
+        </div>
+        <div class="star-rating">
+          <span v-for="star in 5" :key="star" 
+                :class="{active: star <= day.progress.rating}"
+                @click="setRating(day.key, star)">★</span>
+        </div>
+        <label>
+          <input type="checkbox" v-model="day.progress.completed" @change="toggleCompleted(day.key)" :disabled="!canComplete(day.progress)">
+          ✅ Tâche validée (automatique si conditions réunies)
+        </label>
+        <div v-if="day.progress.evaluationFeedback" class="card" style="border-left-color: var(--cameroon-green);">
+          <strong>Évaluation :</strong> {{ day.progress.evaluationFeedback }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exercices -->
+  <div class="section" :class="{active: currentTab==='exercices'}">
+    <h2>🧪 Exercices professionnels et tests de certification</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>🔧 AutoCAD Mechanical</h3>
+        <p>Arbre cylindrique Ø20 mm, L=150 mm. Volume (cm³) ?</p>
+        <input v-model.number="autocadAnswer" type="number" placeholder="Volume en cm³">
+        <button class="cta" @click="checkAutoCAD">Vérifier</button>
+        <p>{{ autocadFeedback }}</p>
+      </div>
+      <div class="card">
+        <h3>🌀 Fusion 360</h3>
+        <p>Plaque 100×50×5 mm, acier 7.85 g/cm³. Masse (g) ?</p>
+        <input v-model.number="fusionAnswer" type="number" placeholder="Masse en g">
+        <button class="cta" @click="checkFusion">Vérifier</button>
+        <p>{{ fusionFeedback }}</p>
+      </div>
+      <div class="card">
+        <h3>📊 Ansys Mechanical</h3>
+        <p>Poutre L=1m, section 10×10 mm, F=100 N. σ max (MPa) ? (σ=M·c/I)</p>
+        <input v-model.number="ansysAnswer" type="number" placeholder="σ (MPa)">
+        <button class="cta" @click="checkAnsys">Vérifier</button>
+        <p>{{ ansysFeedback }}</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>📝 Quiz certifiant</h3>
+      <p>{{ quizQuestion }}</p>
+      <div v-for="(opt, i) in quizOptions" :key="i"><label><input type="radio" :value="i" v-model="quizSelected"> {{ opt }}</label></div>
+      <button class="cta" @click="nextQuiz" :disabled="quizSelected===null">Valider</button>
+      <p>{{ quizScore }}</p>
+    </div>
+  </div>
+
+  <!-- Discipline -->
+  <div class="section" :class="{active: currentTab==='discipline'}">
+    <h2>📊 Suivi hebdomadaire de discipline</h2>
+    <div class="card">
+      <input type="date" v-model="logDate"> 
+      <input type="number" v-model="logHours" min="0" max="4" step="0.5" placeholder="Heures">
+      <select v-model="logRating"><option v-for="r in 5" :value="r">{{ r }}</option></select>
+      <button class="cta" @click="addLog">Enregistrer</button>
+    </div>
+    <div v-if="weekLogs.length" class="card">
+      <p><strong>Heures cette semaine :</strong> {{ weekTotalHours }}h</p>
+      <p><strong>Moyenne auto‑évaluation :</strong> {{ weekAvgRating }}/5</p>
+      <p v-html="weekCritique"></p>
+    </div>
+  </div>
+
+  <!-- Portfolio & CV -->
+  <div class="section" :class="{active: currentTab==='portfolio'}">
+    <h2>📁 Portfolio automatique</h2>
+    <div v-if="completedMissions.length">
+      <div v-for="m in completedMissions" :key="m.key" class="card">
+        <strong>{{ m.title }}</strong> ({{ m.date }})
+      </div>
+    </div>
+    <p v-else>Aucune mission terminée pour l’instant.</p>
+    <button class="cta" @click="generateCV">🔄 Générer le CV</button>
+    <pre v-if="cvText" style="background:#111; padding:1rem; border-radius:10px; white-space:pre-wrap;">{{ cvText }}</pre>
+  </div>
+
+  <!-- Connexions -->
+  <div class="section" :class="{active: currentTab==='connect'}">
+    <h2>🔗 Connexions professionnelles et partage</h2>
+    <div class="card">
+      <label>URL LinkedIn : <input v-model="linkedinUrl" @blur="saveLinkedin"></label>
+      <div class="social-links"><a v-if="linkedinUrl" :href="linkedinUrl" target="_blank">🔗 LinkedIn</a></div>
+    </div>
+    <div class="card">
+      <h3>📺 Chaînes YouTube recommandées</h3>
+      <ul>
+        <li><a href="https://www.youtube.com/@ProductDesignOnline" target="_blank">Product Design Online</a></li>
+        <li><a href="https://www.youtube.com/@RealEngineering" target="_blank">Real Engineering</a></li>
+        <li><a href="https://www.youtube.com/@lightmakerda" target="_blank">LightMaker</a></li>
+        <li><a href="https://www.youtube.com/@TEXDesignEngineering" target="_blank">TEX – Design & Engineering</a></li>
+      </ul>
+    </div>
+    <button class="cta" @click="shareSite">📤 Partager ce site</button>
+  </div>
+</div>
+
+<script>
+  (function(){
+    const container = document.getElementById('starsContainer');
+    for(let i=0; i<200; i++){
+      const star = document.createElement('div'); star.className = 'star';
+      const size = Math.random()*3 + 1;
+      star.style.width = size+'px'; star.style.height = size+'px';
+      star.style.left = Math.random()*100+'%';
+      star.style.top = Math.random()*100+'%';
+      star.style.animationDelay = Math.random()*5+'s';
+      container.appendChild(star);
+    }
+  })();
+
+  const { createApp, ref, reactive, computed, onMounted, watch } = Vue;
+
+  createApp({
+    setup() {
+      const currentTab = ref('metier');
+      const startDate = new Date(2026,6,16);
+      const endDate = new Date(2026,11,7);
+      const totalWeeks = Math.ceil((endDate - startDate)/(7*24*60*60*1000));
+
+      const fullDaily = [];
+      const software = ['AutoCAD Mechanical','Fusion 360','Ansys Mechanical'];
+      const channels = ['ProductDesignOnline','LightMaker','TEX - Design & Engineering','Real Engineering'];
+      const topics = ['Fondamentaux','Modélisation','Assemblage','Simulation','Projet'];
+      for(let i=0; i<105; i++){
+        const sw = software[Math.floor(i/35) % 3];
+        const topic = topics[i % 5];
+        const channel = channels[i % channels.length];
+        fullDaily.push({
+          sw, channel,
+          title: `Jour ${i+1} : ${sw} – ${topic}`,
+          mini: `Mini-cours détaillé pour le jour ${i+1} (${sw}, ${topic}).\n`+
+                `Ce cours présente les concepts fondamentaux nécessaires à la maîtrise de ${sw}. `+
+                `Vous apprendrez à utiliser les outils de base, à configurer l'environnement de travail, `+
+                `et à appliquer les bonnes pratiques de conception. `+
+                `L'accent est mis sur la compréhension des paramètres et des contraintes techniques. `+
+                `À la fin de ce mini-cours, vous serez capable de réaliser les exercices proposés.`,
+          instr: `Instructions pas-à-pas pour le jour ${i+1} :\n`+
+                 `1. Ouvrez ${sw}.\n`+
+                 `2. Suivez les étapes du tutoriel vidéo associé.\n`+
+                 `3. Réalisez l'exercice demandé.\n`+
+                 `4. Exportez votre travail au format approprié.\n`+
+                 `5. Déposez le fichier sur cette plateforme.\n`+
+                 `6. Auto-évaluez votre réalisation.`
+        });
+      }
+
+      const weeks = [];
+      let weekStart = new Date(startDate);
+      for(let w=0; w<totalWeeks; w++){
+        const days = [];
+        for(let d=0; d<5; d++){
+          const idx = w*5 + d;
+          if(idx >= fullDaily.length) break;
+          days.push({...fullDaily[idx], key: `w${w+1}d${d+1}`,
+                     date: new Date(weekStart.getTime() + d*86400000).toISOString().split('T')[0]});
+        }
+        weeks.push({
+          num: w+1,
+          start: weekStart.toLocaleDateString('fr-FR', {day:'2-digit', month:'2-digit', year:'numeric'}),
+          focus: days.length ? days[0].sw : '',
+          days
+        });
+        weekStart = new Date(weekStart.getTime() + 7*86400000);
+      }
+
+      const savedProgress = JSON.parse(localStorage.getItem('aero_progress') || '{}');
+      const progressObj = {};
+      fullDaily.forEach((_, idx) => {
+        const w = Math.floor(idx/5)+1, d = (idx%5)+1, key = `w${w}d${d}`;
+        progressObj[key] = savedProgress[key] || {
+          videoWatched: false, fileName: null, rating: 0,
+          completed: false, evaluationFeedback: ''
+        };
+      });
+      const allProgress = reactive(progressObj);
+      function saveProgressToStorage(){ localStorage.setItem('aero_progress', JSON.stringify(allProgress)); }
+
+      const currentWeek = ref(1);
+      const weekDays = ref([]);
+      function updateWeek(){
+        const w = weeks.find(w => w.num === currentWeek.value);
+        if(!w) { weekDays.value = []; return; }
+        weekDays.value = w.days.map(day => ({...day, progress: allProgress[day.key]}));
+      }
+
+      onMounted(() => {
+        const now = new Date();
+        const elapsedDays = Math.floor((now - startDate) / 86400000);
+        let weekNum = Math.floor(elapsedDays / 5) + 1;
+        if(weekNum < 1) weekNum = 1;
+        if(weekNum > totalWeeks) weekNum = totalWeeks;
+        currentWeek.value = weekNum;
+        updateWeek();
+      });
+      watch(currentWeek, updateWeek);
+
+      const overallProgress = computed(() => {
+        const completed = Object.values(allProgress).filter(p => p.completed).length;
+        return fullDaily.length ? (completed / fullDaily.length) * 100 : 0;
+      });
+
+      function markVideoWatched(key){ allProgress[key].videoWatched = true; saveProgressToStorage(); }
+      function triggerFileInput(key){ document.getElementById('fileInput-'+key).click(); }
+      function handleFileSelect(event, key){
+        const file = event.target.files[0];
+        if(file){ allProgress[key].fileName = file.name; saveProgressToStorage(); }
+      }
+      function handleDrop(event, key){
+        const file = event.dataTransfer.files[0];
+        if(file){ allProgress[key].fileName = file.name; saveProgressToStorage(); }
+      }
+      function setRating(key, star){
+        allProgress[key].rating = star;
+        allProgress[key].evaluationFeedback = star >= 4 ? "Très bon travail !" : (star >=3 ? "Bien, continuez." : "Revoir les bases.");
+        saveProgressToStorage();
+      }
+      function canComplete(progress){ return progress.videoWatched && progress.fileName && progress.rating >= 3; }
+      function toggleCompleted(key){
+        if(!canComplete(allProgress[key])) allProgress[key].completed = false;
+        saveProgressToStorage();
+      }
+
+      const autocadAnswer = ref(null), autocadFeedback = ref('');
+      const fusionAnswer = ref(null), fusionFeedback = ref('');
+      const ansysAnswer = ref(null), ansysFeedback = ref('');
+      function checkAutoCAD(){
+        const expected = Math.PI * 1 * 1 * 15;
+        autocadFeedback.value = Math.abs(autocadAnswer.value - expected) < 0.1 ? '✅ Correct !' : '❌ Faux. ≈ 47.12 cm³';
+      }
+      function checkFusion(){
+        const expected = 10*5*0.5*7.85;
+        fusionFeedback.value = Math.abs(fusionAnswer.value - expected) < 0.5 ? '✅ Correct !' : '❌ Faux. ≈ 196.25 g';
+      }
+      function checkAnsys(){
+        const expected = (100*1000*5)/833.33;
+        ansysFeedback.value = Math.abs(ansysAnswer.value - expected) < 5 ? '✅ Correct !' : '❌ Faux. ≈ 600 MPa';
+      }
+
+      const quizData = [
+        {q:"Quel matériau domine en aérospatial ?", opts:["Acier inox","Alliage d'aluminium","Plomb"], ans:1},
+        {q:"Module Ansys pour contraintes ?", opts:["CFX","Mechanical","Fluent"], ans:1},
+        {q:"Fusion 360 est un logiciel de…", opts:["CAO/FAO","Gestion de projet","Retouche photo"], ans:0}
+      ];
+      let quizIdx = 0, quizCorrect = 0;
+      const quizQuestion = ref(''), quizOptions = ref([]), quizSelected = ref(null), quizScore = ref('');
+      function loadQuiz(){
+        if(quizIdx >= quizData.length){
+          quizQuestion.value = `Quiz terminé ! Score : ${quizCorrect}/${quizData.length}`;
+          quizOptions.value = []; quizSelected.value = null; return;
+        }
+        const q = quizData[quizIdx];
+        quizQuestion.value = q.q; quizOptions.value = q.opts;
+        quizSelected.value = null;
+        quizScore.value = `Progression : ${quizCorrect}/${quizIdx}`;
+      }
+      function nextQuiz(){
+        if(quizSelected.value === quizData[quizIdx].ans) quizCorrect++;
+        quizIdx++; loadQuiz();
+      }
+      loadQuiz();
+
+      const logDate = ref(new Date().toISOString().split('T')[0]);
+      const logHours = ref(0), logRating = ref(3);
+      const logs = ref(JSON.parse(localStorage.getItem('discipline_logs') || '[]'));
+      function addLog(){
+        logs.value.push({date: logDate.value, hours: logHours.value, rating: logRating.value});
+        localStorage.setItem('discipline_logs', JSON.stringify(logs.value));
+        logHours.value = 0;
+      }
+      const weekLogs = computed(() => {
+        const now = new Date();
+        const monday = new Date(now); monday.setDate(now.getDate() - now.getDay() + 1);
+        return logs.value.filter(l => new Date(l.date) >= monday);
+      });
+      const weekTotalHours = computed(() => weekLogs.value.reduce((s,l) => s + l.hours, 0));
+      const weekAvgRating = computed(() => {
+        if(weekLogs.value.length===0) return 0;
+        return (weekLogs.value.reduce((s,l) => s + l.rating, 0) / weekLogs.value.length).toFixed(1);
+      });
+      const weekCritique = computed(() => {
+        if(weekTotalHours.value < 16) return "⚠️ Moins de 16h travaillées cette semaine.";
+        if(weekAvgRating.value < 3) return "📉 Concentration faible.";
+        return "👍 Bonne discipline !";
+      });
+
+      const completedMissions = computed(() => {
+        const list = [];
+        Object.entries(allProgress).forEach(([key, prog]) => {
+          if(prog.completed){
+            const day = fullDaily.find((_,i) => {
+              const w = Math.floor(i/5)+1, d = (i%5)+1;
+              return `w${w}d${d}` === key;
+            });
+            if(day) list.push({...day, key});
+          }
+        });
+        return list;
+      });
+      const linkedinUrl = ref(localStorage.getItem('linkedin_url') || '');
+      function saveLinkedin(){ localStorage.setItem('linkedin_url', linkedinUrl.value); }
+      const cvText = ref('');
+      function generateCV(){
+        cvText.value = `Prénom NOM\nIngénieur Génie Mécanique & Aérospatial (en formation)\n📧 email@example.com | LinkedIn : ${linkedinUrl.value}\n\nCOMPÉTENCES\n- CAO : AutoCAD, Fusion 360, Ansys\n- Projets :\n${completedMissions.value.map(m=>'- '+m.title).join('\n')}\n\nFormation intensive 4h/j (07-12/2026).`;
+      }
+      function shareSite(){ alert('Partagez l’URL de ce site !'); }
+
+      return {
+        currentTab, weeks, currentWeek, weekDays, updateWeek, overallProgress,
+        markVideoWatched, triggerFileInput, handleFileSelect, handleDrop,
+        setRating, canComplete, toggleCompleted,
+        autocadAnswer, autocadFeedback, checkAutoCAD,
+        fusionAnswer, fusionFeedback, checkFusion,
+        ansysAnswer, ansysFeedback, checkAnsys,
+        quizQuestion, quizOptions, quizSelected, quizScore, nextQuiz,
+        logDate, logHours, logRating, addLog,
+        weekLogs, weekTotalHours, weekAvgRating, weekCritique,
+        completedMissions, linkedinUrl, saveLinkedin, cvText, generateCV, shareSite
+      };
+    }
+  }).mount('#app');
+</script>
+</body>
+</html>
